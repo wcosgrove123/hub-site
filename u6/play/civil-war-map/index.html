@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U6 · Civil War Map · APUSH Review</title>
+<meta name="description" content="An interactive map of the Civil War, from Lincoln's election in November 1860 through Lee's surrender at Appomattox in April 1865.">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><link rel="icon" href="/hub-site/favicon.svg" type="image/svg+xml"><script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) {} }</script>
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+<style>.backbtn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;flex:none}.desk-only-text{margin-left:6px}@media (max-width:720px){.desk-only-text{display:none}}</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="btn backbtn" href="/hub-site/#play" aria-label="Back to APUSH Review">&larr;<span class="desk-only-text"> Review</span></a>
+    <button class="btn keybtn" id="btn-key" aria-expanded="false" aria-controls="key">Key</button>
+    <h1 class="brand">The Civil War <small>1860 to 1865</small></h1>
+    <p class="showing" id="showing" aria-live="polite"><b>Whole country</b> · November 6, 1860</p>
+    <div class="top-actions">
+      <button class="btn desk-only" id="btn-board" aria-pressed="false" title="Bigger text and markers for the classroom screen">Board mode</button>
+    </div>
+  </header>
+
+  <nav class="key" id="key" aria-label="Map key and list of events">
+    <h2 id="colorby-h">Color the states by</h2>
+    <div class="seg" role="radiogroup" aria-labelledby="colorby-h">
+      <label><input type="radio" name="colorby" value="auto" checked> The date on the timeline</label>
+      <label><input type="radio" name="colorby" value="status"> Who has left the Union</label>
+      <label><input type="radio" name="colorby" value="election"> 1860 election</label>
+      <label><input type="radio" name="colorby" value="election1864"> 1864 election</label>
+    </div>
+    <h2>Key</h2>
+    <ul class="legend" id="legend"></ul>
+    <h2>On the map</h2>
+    <ul class="legend" id="symbols"></ul>
+    <label class="check"><input type="checkbox" id="allevents"> Keep every past event on the map (normally events step aside after about five months)</label>
+    <h2>All events</h2>
+    <ol class="evlist" id="evlist"></ol>
+    <h2>About this map</h2>
+    <div class="about">
+      <p>Every fact on a card lists its sources. Numbers say what date they describe. Places marked "approximate" or positions marked "estimated" are best guesses, not exact spots.</p>
+      <p>The state colors show which states left the Union, not which side held the ground. By 1865 Union armies held large parts of the Confederacy.</p>
+      <p>State borders are today's. West Virginia is drawn inside Virginia until it became a state on June 20, 1863, and Nevada is part of the western territories until October 31, 1864. The other western territories are drawn as one area. Map data: U.S. Census Bureau, Natural Earth, and GSHHG by Wessel and Smith (Charleston shoreline, which is today's shoreline, not the 1861 one).</p>
+    </div>
+  </nav>
+
+  <main class="map-wrap" id="mapwrap">
+    <div id="map" role="region" aria-label="Map. Use the timeline and the list of events to move through it."></div>
+    <button class="home" id="btn-home">Whole country</button>
+    <p class="zoomnote" id="zoomnote" hidden></p>
+    <div class="loading" id="loading">Loading the map…</div>
+  </main>
+
+  <aside class="card" id="card" data-sheet="peek" aria-label="Details">
+    <button class="grab" id="grab" aria-label="Show more or less of this card"></button>
+    <div class="body" id="cardbody" tabindex="-1"></div>
+  </aside>
+
+  <footer class="timeline" id="timeline" aria-label="Timeline">
+    <div class="playwrap">
+      <button class="play" id="play" aria-label="Play the timeline"></button>
+      <button class="speed" id="speed" type="button" aria-label="Play speed: normal" title="Play speed">1×</button>
+    </div>
+    <div class="trackwrap">
+      <div class="ticks" id="ticks"></div>
+      <label class="sr-only" for="date">Date on the map</label>
+      <input type="range" id="date" min="0" max="100" step="1" value="0">
+      <div class="months" id="months" aria-hidden="true"></div>
+    </div>
+    <output class="date" id="dateout" for="date">November 6, 1860</output>
+    <div class="chrow">
+      <div class="eras" id="eras" role="group" aria-label="Years"></div>
+      <div class="chapters" id="chapters" aria-label="Chapters"></div>
+    </div>
+  </footer>
+</div>
+<noscript><p style="padding:20px">This map needs JavaScript turned on.</p></noscript>
+
+<script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/states.js"></script>
+<script src="data/events.js"></script>
+<script src="data/units.js"></script>
+<script src="data/chapters.js"></script>
+<script src="data/bullrun-closeup.js"></script>
+<script src="data/y1861-62.js"></script>
+<script src="data/y1863.js"></script>
+<script src="data/y1864-65.js"></script>
+<script src="data/finish.js"></script>
+<script src="data/basemap.js"></script>
+<script src="js/util.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
