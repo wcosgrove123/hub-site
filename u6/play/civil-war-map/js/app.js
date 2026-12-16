@@ -334,6 +334,8 @@
         $('loading').textContent = why === 'webgl'
           ? 'This browser cannot draw the map because WebGL is off. In Chrome, open Settings, then System, and turn on "Use graphics acceleration when available", then reload.'
           : 'The map could not start in this browser. Try reloading the page.';
+        // The key, the list of events, and the cards still work without the map.
+        try { if (!readHash()) refresh(); } catch (e) { /* leave the message showing */ }
       },
       onLoad: () => {
         clearTimeout(slow);

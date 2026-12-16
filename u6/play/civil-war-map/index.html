@@ -83,7 +83,9 @@
     var L = document.getElementById('loading');
     if (!L || L.hidden || L.className.indexOf('failed') >= 0) return;
     L.className += ' failed';
-    L.textContent = 'The map ran into a problem in this browser. Try reloading the page, or open it in Chrome. (' + (e.message || 'script error') + ')';
+    L.textContent = /webgl/i.test(String(e.message))
+      ? 'This browser cannot draw the map because WebGL is off. In Chrome, open Settings, then System, and turn on "Use graphics acceleration when available", then reload.'
+      : 'The map ran into a problem in this browser. Try reloading the page, or open it in Chrome.';
   });
 </script>
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script>

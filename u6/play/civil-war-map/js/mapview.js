@@ -74,12 +74,17 @@
       dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false,
       attributionControl: false, fadeDuration: 0, cooperativeGestures: false
     });
-    } catch (e) { map = null; opts.onFail && opts.onFail('error'); return; }
+    } catch (e) { map = null; opts.onFail && opts.onFail(/webgl/i.test(String(e && e.message)) ? 'webgl' : 'error'); return; }
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'U.S. Census Bureau · Natural Earth · GSHHG' }), 'bottom-right');
     MV.map = map;
 
+    // Some browsers only fail to draw after the map starts. Report that once, the same way.
+    map.on('error', e => {
+      const msg = String((e && e.error && e.error.message) || '');
+      if (!loaded && /webgl/i.test(msg) && opts.onFail) opts.onFail('webgl');
+    });
     map.on('styleimagemissing', e => { if (e.id === 'hatch') addHatch(); });
     map.on('load', () => {
       loaded = true;
