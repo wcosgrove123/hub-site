@@ -64,12 +64,17 @@
       ]
     };
 
+    // Without WebGL the map cannot draw. Say so instead of waiting forever.
+    const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+    if (!gl || !window.maplibregl) { opts.onFail && opts.onFail('webgl'); return; }
+    try {
     map = new maplibregl.Map({
       container: 'map', style, bounds: US_BOUNDS, fitBoundsOptions: { padding: opts.padding || 20 },
       minZoom: 1.8, maxZoom: 14, maxBounds: [[-175, -10], [-25, 75]],
       dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false,
       attributionControl: false, fadeDuration: 0, cooperativeGestures: false
     });
+    } catch (e) { map = null; opts.onFail && opts.onFail('error'); return; }
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'U.S. Census Bureau · Natural Earth · GSHHG' }), 'bottom-right');

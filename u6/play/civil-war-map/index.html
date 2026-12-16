@@ -77,6 +77,15 @@
 </div>
 <noscript><p style="padding:20px">This map needs JavaScript turned on.</p></noscript>
 
+<script>
+  // If a script fails in this browser, say so where the map would be, instead of "Loading" forever.
+  window.addEventListener('error', function (e) {
+    var L = document.getElementById('loading');
+    if (!L || L.hidden || L.className.indexOf('failed') >= 0) return;
+    L.className += ' failed';
+    L.textContent = 'The map ran into a problem in this browser. Try reloading the page, or open it in Chrome. (' + (e.message || 'script error') + ')';
+  });
+</script>
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
 <script src="data/sources.js"></script>
 <script src="data/states.js"></script>

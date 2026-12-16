@@ -321,10 +321,22 @@
     setPlayButton();
 
     MV.onView = () => { updateShowing(); updateZoomNote(); };
+    // If the map has not drawn after 20 seconds, say what to try.
+    const slow = setTimeout(() => {
+      const L = $('loading');
+      if (!L.hidden && !L.classList.contains('failed')) L.textContent = 'The map is taking a long time. Try reloading the page. If it still does not draw, turn on "Use graphics acceleration when available" in Chrome\u2019s System settings.';
+    }, 20000);
     MV.init({
       padding: 24,
       onSelect: sel => { stop(); select(sel); },
+      onFail: why => {
+        $('loading').classList.add('failed');
+        $('loading').textContent = why === 'webgl'
+          ? 'This browser cannot draw the map because WebGL is off. In Chrome, open Settings, then System, and turn on "Use graphics acceleration when available", then reload.'
+          : 'The map could not start in this browser. Try reloading the page.';
+      },
       onLoad: () => {
+        clearTimeout(slow);
         $('loading').hidden = true;
         if (U.isPhone()) MV.map.fitBounds([[-124.8, 24.3], [-66.9, 49.4]], { padding: padding(), duration: 0 });
         if (!readHash()) refresh();
